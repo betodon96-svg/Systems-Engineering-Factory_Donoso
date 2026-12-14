@@ -1,0 +1,155 @@
+<title>Workflow map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical process record shown to colleagues
+   IDEA an engineering function map: each run a box with inputs, controls, mechanisms, outputs
+   PICTURE the three-lane board (owner, runs, record) across five runs, with the owner's feedback entering in vermilion
+   COLOUR white ground, black ink, vermilion for the owner's inputs and corrections, grey rules
+   TYPE Barlow Condensed 800 + Instrument Sans
+   LAYOUT title and finding across the top, the board full width beneath; on a phone each run stacks owner, run, record */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#111111,#f2ece7);--mute:light-dark(#5a5a5a,#b3a8a1);--rule:light-dark(#e2e2e2,#2e2520);--panel:light-dark(#f5f5f5,#1c1613);--acc:light-dark(#e63f12,#ff6a3d);--accbg:light-dark(#fff1ec,#2a1610)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);margin-bottom:6px}
+.lede{font-size:17px;max-width:68ch;margin:12px 0 0;color:var(--ink)}
+.sub{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:2px}
+.k-own::before{background:var(--acc)}.k-run::before{background:var(--ink)}.k-rec::before{background:var(--panel);outline:1px solid var(--rule)}
+.board{display:grid;grid-template-columns:110px repeat(5,minmax(0,1fr));gap:10px;margin-top:22px}
+.lane{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:18px;align-self:center;color:var(--mute)}
+.own{border-left:3px solid var(--acc);background:var(--accbg);padding:10px 12px;font-size:14px;line-height:1.4}
+.own b{color:var(--acc)}
+.own.none{background:transparent;border-left-color:var(--rule);color:var(--mute)}
+.run{background:var(--ink);color:var(--bg);padding:12px 14px;position:relative}
+.run .d{font-size:13px;opacity:.75}
+.run h3{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:800;margin:2px 0 4px;letter-spacing:-.01em;line-height:1.05}
+.run p{margin:0;font-size:14px;line-height:1.4}
+.run:not(.last)::after{content:"";position:absolute;right:-10px;top:50%;border:6px solid transparent;border-left:8px solid var(--ink);transform:translate(4px,-50%);z-index:1}
+.rec{background:var(--panel);border:1px solid var(--rule);padding:10px 12px;font-size:14px;line-height:1.4}
+.rec ul{margin:0;padding-left:16px}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.fb{font-size:13px;color:var(--acc);margin-top:6px}
+.idef{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.fn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px}
+.fn .c{grid-column:2;grid-row:1}.fn .i{grid-column:1;grid-row:2}.fn .box{grid-column:2;grid-row:2}.fn .o{grid-column:3;grid-row:2}.fn .m{grid-column:2;grid-row:3}
+.fn .t{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:3px}
+.fn ul{margin:0;padding-left:16px;font-size:14px;line-height:1.4}
+.fn .box{background:var(--ink);color:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:14px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;line-height:1.05;position:relative}
+.fn .box small{font-family:"Instrument Sans",sans-serif;font-weight:400;font-size:13px;opacity:.8;margin-top:6px}
+.fn .c,.fn .m{text-align:left;border-left:2px solid var(--rule);padding-left:10px}
+.fn .c{border-left-color:var(--acc)}
+.fn .i{border-right:2px solid var(--ink);padding-right:10px}
+.fn .o{border-left:2px solid var(--ink);padding-left:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;border-bottom:1px solid var(--ink);padding:8px 10px}
+td{vertical-align:top;border-bottom:1px solid var(--rule);padding:10px}
+td:first-child{font-weight:600;width:16%}
+td ul{margin:0;padding-left:16px}
+.pend{color:var(--acc);font-weight:600}
+.done{color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:14px;max-width:80ch}
+@media(max-width:900px){.board{grid-template-columns:repeat(5,minmax(0,1fr))}.lane{display:none}.idef{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.board{display:block}.col{border-top:1px solid var(--rule);padding-top:12px;margin-top:12px;display:grid;gap:8px}.run::after{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:block;border:0;width:auto}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:600}.fn{grid-template-columns:minmax(0,1fr)}.fn .c,.fn .i,.fn .box,.fn .o,.fn .m{grid-column:1;grid-row:auto}.fn .i,.fn .o{border:0;border-left:2px solid var(--ink);padding:0 0 0 10px}}
+</style>
+
+<section class="band"><div class="wrap">
+<h1>Example: three build runs and two reviews</h1>
+<p class="lede">Illustrative data. Each run turned a brief into a committed record; the owner's inputs, in the accent colour, entered where they changed the next run. Replace the headline and the three data lists below with your own period, taken from the record.</p>
+<div class="key"><span class="k-own">Your inputs and corrections</span><span class="k-run">Run (agents)</span><span class="k-rec">Committed record</span></div>
+
+<div class="board" id="board"></div>
+<p class="note">Totals: the figures of your period, each produced by a command (see the Skill).</p>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>The same function, two kinds</h2>
+<p class="sub">Drawn the way a systems engineer draws a function: inputs enter from the left, outputs leave to the right, controls constrain from above, mechanisms do the work from below.</p>
+<div class="idef">
+  <div class="fn">
+    <div class="c"><div class="t">Controls</div><ul><li>The owner's scope and rulings</li><li>The Skill for the record</li><li>Conventions: IDs, status, requirement form</li></ul></div>
+    <div class="i"><div class="t">Inputs</div><ul><li>The source obligation</li><li>Earlier records</li><li>The brief</li></ul></div>
+    <div class="box">Build a record<small>producer agent follows the Skill → draft marked preliminary</small></div>
+    <div class="o"><div class="t">Outputs</div><ul><li>The record, committed</li><li>Open items registered</li></ul></div>
+    <div class="m"><div class="t">Mechanisms</div><ul><li>Producer agent session</li><li>The repository as its context</li></ul></div>
+  </div>
+  <div class="fn">
+    <div class="c"><div class="t">Controls</div><ul><li>The review Skill</li><li>Independence graded by cost of error</li><li>Decided items, not re-argued</li></ul></div>
+    <div class="i"><div class="t">Inputs</div><ul><li>The record under review</li><li>Its source</li><li>The brief, with the owner's positions</li></ul></div>
+    <div class="box">Review a record<small>derive from the source → then read the draft → diff</small></div>
+    <div class="o"><div class="t">Outputs</div><ul><li>One findings file</li><li>Recommendations awaiting disposition</li></ul></div>
+    <div class="m"><div class="t">Mechanisms</div><ul><li>One fresh agent, copy pinned to a commit</li></ul></div>
+  </div>
+</div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Run by run</h2>
+<p class="sub">What went in, what was done, what came out.</p>
+<div class="scroll"><table class="stack" id="runs"><thead><tr><th>Run</th><th>Inputs</th><th>Actions</th><th>Outputs</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band" style="border-top:1px solid var(--rule)"><div class="wrap">
+<h2>Where errors entered, and what caught them</h2>
+<p class="sub">Every error found in the period, the producer's own included: where it entered, what caught it, and whether the fix is done.</p>
+<div class="scroll"><table class="stack" id="errs"><thead><tr><th>Error</th><th>Entered at</th><th>Caught by</th><th>Fix</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<script>
+{
+const runs = [
+  {d:"Day 1", t:"Run 1 · Requirements", a:"Producer drafts from the source", own:"<b>Scope:</b> one source obligation, one product",
+   rec:["Requirements draft","Open-items register"]},
+  {d:"Day 1", t:"Review 1 · Requirements", a:"Fresh agent, derive then diff", own:null,
+   rec:["Review log","6 findings"], fb:"Read by the owner → rulings"},
+  {d:"Day 2", t:"Run 2 · Use cases and architecture", a:"Producer; findings applied first", own:"<b>Rulings:</b> two readings settled, one item deferred",
+   rec:["Use cases","Architecture"]},
+  {d:"Day 2", t:"Review 2 · Architecture", a:"Fresh agent on a pinned commit", own:"<b>Positions</b> to test, quoted in the brief",
+   rec:["Review log","3 findings"], fb:"Read by the owner → dispositions"},
+  {d:"Day 3", t:"Run 3 · Eval sets", a:"Cases specified before code", own:"<b>Priority:</b> the riskiest module first",
+   rec:["Eval sets","One divergence raised as a change request"]}
+];
+const b = document.getElementById('board');
+const lane = s => `<div class="lane">${s}</div>`;
+const own = r => r.own ? `<div class="own">${r.own}</div>` : `<div class="own none">Brief only, no new input from you</div>`;
+const run = (r,i) => `<div class="run${i===runs.length-1?' last':''}"><div class="d">${r.d}</div><h3>${r.t}</h3><p>${r.a}</p></div>`;
+const rec = r => `<div class="rec"><ul>${r.rec.map(x=>`<li>${x}</li>`).join('')}</ul>${r.fb?`<div class="fb">${r.fb}</div>`:''}</div>`;
+const wide = () => window.matchMedia('(min-width:721px)').matches;
+const draw = () => {
+  b.innerHTML = wide()
+    ? lane('You') + runs.map(own).join('') + lane('Runs') + runs.map(run).join('') + lane('Record') + runs.map(rec).join('')
+    : runs.map((r,i)=>`<div class="col">${own(r)}${run(r,i)}${rec(r)}</div>`).join('');
+};
+draw();
+window.matchMedia('(min-width:721px)').addEventListener('change', draw);
+
+const table = [
+  ["Run 1 · Requirements (day 1)", ["Source obligation","Owner's scope"], ["Producer drafts with the requirements Skill","Unstated values become open items"], ["Requirements draft","Open-items register"]],
+  ["Review 1 · Requirements (day 1)", ["The draft","The source"], ["Fresh agent derives first, then diffs"], ["Review log: 6 findings"]],
+  ["Owner's rulings (day 1)", ["Review 1"], ["Two readings settled; one item deferred"], ["Rulings recorded; requirements revised"]],
+  ["Run 2 · Use cases and architecture (day 2)", ["Revised requirements"], ["Use-case and architecture Skills"], ["Use cases","Architecture"]],
+  ["Review 2 · Architecture (day 2)", ["Architecture","Requirements","Owner's positions"], ["Fresh agent on a pinned commit"], ["Review log: 3 findings","Dispositions"]],
+  ["Run 3 · Eval sets (day 3)", ["Requirements","Architecture"], ["Cases specified before code, each citing its source"], ["Eval sets","A change request where a requirement and a case diverge"]]
+];
+const li = a => `<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+document.querySelector('#runs tbody').innerHTML = table.map(r=>`<tr><td data-l="Run">${r[0]}</td><td data-l="Inputs">${li(r[1])}</td><td data-l="Actions">${li(r[2])}</td><td data-l="Outputs">${li(r[3])}</td></tr>`).join('');
+
+const errs = [
+  ["A requirement carrying two obligations","Run 1","Review 1","Split into two IDs",false],
+  ["A reading taken from memory, not the source","The brief of run 1","The owner","Quoted from the source",false],
+  ["A diagram describing an older design","Run 2","Review 2","Redrawn with the change",false],
+  ["A requirement and an eval case that cannot both hold","Run 3","Writing the eval cases","Change request against the wrong one",true]
+];
+document.querySelector('#errs tbody').innerHTML = errs.map(e=>`<tr><td data-l="Error">${e[0]}</td><td data-l="Entered at">${e[1]}</td><td data-l="Caught by">${e[2]}</td><td data-l="Fix">${e[3]} <span class="${e[4]?'pend':'done'}">${e[4]?'· awaiting your go-ahead':'· done'}</span></td></tr>`).join('');
+}
+</script>
