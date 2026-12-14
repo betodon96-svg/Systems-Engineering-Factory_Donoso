@@ -75,7 +75,7 @@ requirement and the recorded source, not by reading the test or the code back.
 4. **At least one case that should fail the requirement** — proving the test isn't vacuous.
 5. **Absence and null states**, where the requirement implies a distinction between "checked
    and fine," "checked and wrong," and "not checkable." Collapsing the third into the first
-   is a defect class this project has already hit once.
+   is a common defect class.
 
 Write cases so they're mechanically checkable — a test runner should execute the case and
 get pass/fail without interpreting intent.

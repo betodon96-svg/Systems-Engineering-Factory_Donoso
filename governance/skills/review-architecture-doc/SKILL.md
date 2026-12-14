@@ -81,9 +81,9 @@ Instead:
    section that duplicates content owned by another artifact (open items owned by
    `requirements.md` §13, module status owned by `roadmap.md`, requirement text owned by a
    `REQ-nnn`) is a finding *even when the duplicate is currently accurate*, because the
-   copy is what goes stale. This project has already had exactly that failure: the
-   architecture doc's own open-items section restated `requirements.md` §13 and drifted
-   across two revisions of it while every other section stayed correct.
+   copy is what goes stale. The typical case: the architecture doc's own open-items
+   section restates `requirements.md` §13 and drifts across two revisions of it while every
+   other section stays correct.
 
 ## Recording the outcome
 

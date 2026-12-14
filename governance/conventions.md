@@ -263,10 +263,10 @@ the author to state what *else* they verified still holds, because in a document
 sections must agree with each other, changing one section can silently invalidate another.
 
 That obligation is the whole pattern, and it is the one thing git cannot supply: a diff
-shows what changed, never what the author looked at and found still correct. This project
-has already had exactly that failure — `architecture.md` §9 restated `requirements.md`
-§13's open items and went stale across two revisions while every other section stayed
-accurate, and no revision-history row revealed it.
+shows what changed, never what the author looked at and found still correct. The typical
+failure: an architecture section restates the requirements document's open items and goes
+stale across two revisions while every other section stays accurate, and no revision-history
+row reveals it.
 
 **Corollary, applying to both patterns: point, never restate.** An artifact that copies
 another artifact's content becomes a second source of truth that drifts. Reference the
@@ -288,9 +288,9 @@ Where a rule genuinely cannot be given a mechanical check, say so **inside the r
 reliance on judgment is visible rather than quietly assumed. A rule that looks enforceable
 and isn't is worse than one that admits it needs care, because it buys false confidence.
 
-This convention exists because the failure it describes has already occurred here, and the
-instruction being codified did not prevent it — see `operating-manual.md`'s note on reading Skills at
-the point of use.
+This convention exists because an action-style instruction does not prevent the failure it
+describes: it relies on recall at the right moment. See `operating-manual.md`'s note on reading
+Skills at the point of use.
 
 ## 5.3 Check the artifact, not an account of the artifact
 
